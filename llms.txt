@@ -20,6 +20,7 @@ This page has an AI agent ("Ask my agent") that answers questions about Ahmed's 
 ## Projects
 
 - LazySplit, own product (02/2026 to now), https://lazysplit.online/. Ahmed got tired of paying for a group and chasing everyone later, especially when the total wasn't an even split, so he made a spreadsheet where people could claim items. That turned into LazySplit, built with Claude Code and Pi: scan a receipt or type it in, share a link, and everyone claims what they had. Joining needs no account or download, and the creator can assign items for anyone who won't open the link.
+- AI agent for reconciliation support, case study (design exercise), https://ahmed-alvee.github.io/portfolio/assets/ai-agent-case-study.pdf. How an AI agent could take over support for a payment reconciliation service without breaking change control or losing the engineers' trust. It starts read-only, acts alone only when an action can be undone and costs little if wrong, and earns more autonomy only after it beats a labelled test set.
 
 ## Writing
 
