@@ -45,66 +45,69 @@
   }
 }
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500&family=Syne:wght@700&display=swap">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
-  :root { --accent:#007a45; --ink:#111; --muted:#5c5c5c; --line:#e6e6e6; --bg:#fff; --soft:#f6f6f4;
-    --mono:"JetBrains Mono",ui-monospace,monospace; --sans:"Space Grotesk",system-ui,sans-serif; }
+  :root { --accent:#f26a1b; --accent-d:#c2410c; --ink:#111; --muted:#5c5c5c; --line:#e6e6e6; --bg:#fff; --soft:#f6f6f4;
+    --mono:"JetBrains Mono",ui-monospace,monospace; --display:Syne,"Space Grotesk",system-ui,sans-serif; --serif:Lora,Georgia,serif; --sans:var(--display); }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.6 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
   .wrap { max-width:72rem; margin:0 auto; padding:0 1.5rem; }
-  h1, h2, h3 { font-family:var(--sans); font-weight:400; margin:0; }
-  h1 { max-width:12ch; font-size:clamp(2.75rem,6.5vw,5rem); line-height:1.05; letter-spacing:-.02em; }
-  h2 { font-size:clamp(2rem,4vw,3rem); line-height:1.1; letter-spacing:-.015em; margin-bottom:2.5rem; }
-  h3 { font-size:1.25rem; font-weight:500; }
-  .tag { display:inline-block; font:500 .6875rem/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; padding:.5rem .75rem; margin-bottom:1.75rem; position:relative; }
-  .tag::before, .tag::after { content:""; position:absolute; top:0; bottom:0; width:.4rem; border:1.5px solid var(--accent); }
-  .tag::before { left:0; border-right:0; } .tag::after { right:0; border-left:0; }
-  .btn { display:inline-block; background:var(--accent); color:#fff; font:600 .8125rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase;
-    padding:.9rem 1.25rem; border:0; border-radius:0; cursor:pointer; text-decoration:none; transition:background .2s, transform .1s; }
-  .btn:hover { background:var(--ink); }
+  h1, h2, h3 { font-family:var(--display); font-weight:700; margin:0; }
+  h1 { font-size:clamp(2.25rem,6vw,4.5rem); line-height:1.1; letter-spacing:-.01em; max-width:15ch; margin:0 auto; }
+  h1 em, .hl { font-style:normal; color:var(--accent); }
+  h2 { font-size:clamp(1.75rem,3.6vw,2.5rem); line-height:1.15; text-align:center; margin-bottom:3rem; }
+  h3 { font-size:1.125rem; }
+  .btn { display:inline-block; background:var(--ink); color:#fff; font:600 .875rem/1 Inter,system-ui,sans-serif; padding:.95rem 1.5rem; border:1px solid var(--ink); border-radius:999px; cursor:pointer; text-decoration:none; transition:background .2s, border-color .2s, transform .1s; }
+  .btn:hover { background:var(--accent-d); border-color:var(--accent-d); }
   .btn:active { transform:translateY(1px); }
   .btn:disabled { opacity:.4; cursor:default; }
+  .btn.out { background:none; color:var(--ink); }
+  .btn.out:hover { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .ico { width:6rem; height:6rem; display:block; fill:none; stroke:currentColor; stroke-width:1; }
 
   .skip { position:absolute; left:-9999px; } .skip:focus { left:1rem; top:1rem; z-index:9; background:#fff; padding:.5rem 1rem; }
-  .bar { position:sticky; top:0; z-index:4; background:rgba(255,255,255,.85); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
-  .bar .wrap { display:flex; align-items:center; gap:2rem; height:4.5rem; font-size:.875rem; }
-  .bar b { font:500 1.125rem var(--sans); letter-spacing:.04em; text-transform:uppercase; margin-right:auto; display:flex; align-items:center; gap:.6rem; }
-  .bar b i { width:1.6rem; height:1.6rem; border:1.5px solid var(--ink); border-radius:50%; display:grid; place-items:center; font:600 .7rem var(--mono); font-style:normal; }
+  .bar { position:sticky; top:0; z-index:4; background:rgba(255,255,255,.88); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+  .bar .wrap { display:flex; align-items:center; gap:1.75rem; height:4.5rem; font-size:.875rem; }
+  .bar .logo { font:700 .9375rem/1.1 var(--display); text-decoration:none; margin-right:auto; }
+  .bar .logo span { color:var(--accent); }
   .bar a { text-decoration:none; }
-  .bar a:hover { color:var(--accent); }
+  .bar a:not(.btn):hover { color:var(--accent-d); }
+  .bar .btn { padding:.6rem 1.1rem; font-size:.8125rem; }
 
-  .hero { position:relative; overflow:hidden; padding:clamp(3rem,8vw,6rem) 0 clamp(4rem,9vw,7rem); }
-  #ribbon { position:absolute; top:0; right:0; width:55%; height:100%; pointer-events:none; }
-  .hero .wrap { position:relative; }
-  .hero p { color:var(--muted); max-width:42ch; margin:1.75rem 0 2rem; font-size:1.0625rem; }
-  .hero nav { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center; }
-  .hero nav a.link { font:500 .8125rem var(--mono); letter-spacing:.1em; text-transform:uppercase; text-decoration:underline; text-underline-offset:4px; }
-  @media (max-width:48rem) { #ribbon { display:none; } }
-  @media (max-width:40rem) {
-    body { overflow-x:hidden; }
-    .bar .wrap { gap:.75rem; height:3.75rem; font-size:.8125rem; }
-    .bar b { font-size:.9375rem; white-space:nowrap; }
-    .bar a[href="#skills"], .bar a[href="#writing"] { display:none; }
-    .hero nav { gap:1rem 1.25rem; }
-    body .stats ul { border-left:0; }
-    body .stats li { border-right:0; border-top:1px solid var(--line); padding:1.25rem 0; }
-    body .stats li:first-child { border-top:0; padding-top:0; }
-    body footer p { font-size:1.0625rem; }
-    #launch { right:1rem; bottom:1rem; }
-    body #panel { right:0; bottom:0; width:100vw; height:100dvh; border:0; box-shadow:none; }
-  }
+  .hero { text-align:center; padding:clamp(3rem,7vw,5rem) 0 clamp(3rem,7vw,5rem); }
+  .hero .shapes { display:flex; justify-content:center; gap:1.5rem; margin-bottom:2rem; }
+  .hero .shapes .ico { width:3.25rem; height:3.25rem; }
+  .hero nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:2.5rem; }
 
-  section { padding:clamp(4rem,8vw,6rem) 0; border-top:1px solid var(--line); }
-  .stats ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); border-left:1px solid var(--line); }
-  .stats li { padding:1.5rem 1.75rem; border-right:1px solid var(--line); }
-  .stats b { display:block; font:400 clamp(1.5rem,3vw,2rem)/1.15 var(--sans); letter-spacing:-.01em; margin-bottom:.75rem; }
-  .stats span { font:.875rem/1.5 var(--mono); letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+  section { padding:clamp(3.5rem,7vw,5.5rem) 0; }
+  .intro .wrap { display:grid; grid-template-columns:1fr 18rem; gap:3rem; align-items:center; }
+  .intro .ico { width:5rem; height:5rem; margin-bottom:1.5rem; }
+  .intro p { font:700 clamp(1.25rem,2.4vw,1.75rem)/1.35 var(--display); margin:0; max-width:34ch; }
+  .arch { width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:999px; display:block; }
+  .stats ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:2rem; text-align:center; }
+  .stats b { display:block; font:700 clamp(1.5rem,3vw,2rem)/1.15 var(--display); margin-bottom:.5rem; }
+  .stats span { font:.9375rem/1.5 var(--serif); color:var(--muted); }
 
-  .alt { background:var(--soft); }
+  .work { display:grid; gap:3rem; }
+  .card { display:grid; grid-template-columns:14rem minmax(0,34rem); gap:2rem; align-items:center; }
+  .card:nth-child(even) { justify-self:end; grid-template-columns:minmax(0,34rem) 14rem; }
+  .card:nth-child(even) .thumb { order:2; }
+  .thumb { position:relative; border:1px solid var(--line); aspect-ratio:1; border-radius:2rem; overflow:hidden; display:grid; place-items:center; background:linear-gradient(135deg,#f26a1b,#f7b267 60%,#fde4c8); color:#fff; }
+  .thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:30% 0; }
+  .thumb .ico { width:60%; height:60%; }
+  .card p { font:.9375rem/1.6 var(--serif); color:var(--muted); margin:.5rem 0 .75rem; }
+  .card a.more, .job a, .more { font:600 .875rem Inter,system-ui,sans-serif; text-decoration:underline; text-underline-offset:4px; }
+  .card a.more:hover, .job a:hover { color:var(--accent-d); }
+
+  .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:2.5rem; text-align:center; align-items:start; }
+  .services > div:nth-child(2) { margin-top:3rem; }
+  .services .ico { margin:0 auto 1.25rem; }
+  .services p { font:.9375rem/1.6 var(--serif); color:var(--muted); margin:.5rem auto 0; max-width:26ch; }
+
   .job { display:grid; gap:.25rem 2.5rem; grid-template-columns:12rem 1fr; padding:2rem 0; border-top:1px solid var(--line); }
   .job:first-of-type { border-top:0; padding-top:0; }
   .job .when { font:.875rem/1.7 var(--mono); letter-spacing:.04em; text-transform:uppercase; color:var(--muted); padding-top:.3rem; }
@@ -112,36 +115,52 @@
   .job ul { margin:0; padding-left:1.1rem; }
   .job li { margin-bottom:.4rem; }
   .job li::marker { color:var(--accent); }
-  @media (max-width:40rem) { .job { grid-template-columns:1fr; } }
 
   .sk { font-size:1rem; margin:1.5rem 0 .75rem; }
   .pills { display:flex; flex-wrap:wrap; gap:.5rem; padding:0; margin:0; list-style:none; }
-  .pills li { border:1px solid #d6d6d2; background:var(--bg); padding:.45rem .8rem; font:.875rem var(--mono); letter-spacing:.04em; text-transform:uppercase; }
+  .pills li { border:1px solid #d6d6d2; border-radius:999px; background:var(--bg); padding:.4rem .9rem; font:.875rem Inter,system-ui,sans-serif; }
 
   footer { padding:clamp(4rem,8vw,6rem) 0 7rem; border-top:1px solid var(--line); }
-  footer p { font:400 1.375rem/2 var(--sans); margin:0; }
-  footer a { text-decoration:none; border-bottom:1px solid var(--accent); }
-  footer a:hover { color:var(--accent); }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:3rem; justify-content:space-between; align-items:flex-end; }
+  footer h2 { text-align:left; margin:0; font-size:clamp(2rem,5vw,3.5rem); max-width:8ch; }
+  footer .side { text-align:right; }
+  footer h3 { margin:0 0 .75rem; }
+  footer .side p { font:1rem/1.9 var(--serif); margin:0 0 2rem; }
+  footer a { text-decoration:none; }
+  footer a:hover { color:var(--accent-d); text-decoration:underline; }
 
-  .job a { font:500 .8125rem var(--mono); letter-spacing:.1em; text-transform:uppercase; text-decoration:underline; text-underline-offset:4px; }
-  .job a:hover { color:var(--accent); }
-  .job .shot { display:block; margin-top:1.25rem; border:1px solid var(--ink); box-shadow:6px 6px 0 var(--accent); }
-  .job .shot img { display:block; width:100%; height:auto; }
+  @media (max-width:48rem) {
+    .intro .wrap { grid-template-columns:1fr; }
+    .arch { max-width:16rem; margin:0 auto; }
+    .card, .card:nth-child(even) { grid-template-columns:1fr; justify-self:stretch; }
+    .card:nth-child(even) .thumb { order:0; }
+    .thumb { max-width:14rem; }
+    .services > div:nth-child(2) { margin-top:0; }
+    footer .side { text-align:left; }
+  }
+  @media (max-width:40rem) {
+    body { overflow-x:hidden; }
+    .bar .wrap { gap:.75rem; height:3.75rem; }
+    .bar a:not(.logo):not(.btn) { display:none; }
+    .job { grid-template-columns:1fr; }
+    #launch { right:1rem; bottom:1rem; }
+    body #panel { right:0; bottom:0; width:100vw; height:100dvh; border:0; border-radius:0; box-shadow:none; }
+  }
 
   /* chat */
   #launch { position:fixed; right:1.25rem; bottom:1.25rem; z-index:5; box-shadow:0 10px 30px rgba(0,0,0,.18); }
   #panel { position:fixed; right:1.25rem; bottom:1.25rem; width:min(24rem,calc(100vw - 2.5rem)); height:min(36rem,calc(100dvh - 2.5rem));
-    background:var(--bg); border:1px solid var(--ink); box-shadow:8px 8px 0 var(--accent);
+    background:var(--bg); border:1px solid var(--ink); border-radius:1.5rem; box-shadow:8px 8px 0 var(--accent);
     display:flex; flex-direction:column; padding:1rem; gap:.5rem; z-index:6;
     transform-origin:100% 100%; transform:scale(.92); opacity:0; visibility:hidden;
     transition:transform .35s cubic-bezier(.32,.72,0,1), opacity .2s, visibility 0s .35s; }
   #panel.open { transform:none; opacity:1; visibility:visible; transition:transform .35s cubic-bezier(.32,.72,0,1), opacity .2s, visibility 0s; }
   #panel header { display:flex; justify-content:space-between; align-items:center; font:500 .75rem var(--mono); letter-spacing:.1em; text-transform:uppercase; padding-bottom:.75rem; border-bottom:1px solid var(--line); }
-  #panel header button { width:1.75rem; height:1.75rem; background:none; border:1px solid var(--line); color:var(--ink); font:.8rem var(--mono); cursor:pointer; }
+  #panel header button { width:1.75rem; height:1.75rem; background:none; border-radius:50%; border:1px solid var(--line); color:var(--ink); font:.8rem var(--mono); cursor:pointer; }
   #panel header button:hover { border-color:var(--ink); }
   #backend { font:.75rem var(--mono); border:1px solid var(--line); border-radius:0; padding:.3rem .5rem; margin-left:auto; margin-right:.5rem; background:var(--bg); color:var(--ink); }
   #log { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:.5rem; padding:.25rem 0; }
-  .msg { padding:.6rem .85rem; white-space:pre-wrap; max-width:85%; font-size:.9375rem; line-height:1.45; }
+  .msg { border-radius:1rem; padding:.6rem .85rem; white-space:pre-wrap; max-width:85%; font-size:.9375rem; line-height:1.45; }
   .user { background:var(--ink); color:#fff; align-self:flex-end; }
   .agent { background:var(--soft); border-left:2px solid var(--accent); align-self:flex-start; }
   .typing { display:flex; gap:.25rem; padding:.85rem 1rem; }
@@ -151,9 +170,9 @@
   @keyframes blink { 0%,80%,100% { opacity:.3; } 40% { opacity:1; } }
   .note { font:.7rem var(--mono); color:var(--muted); letter-spacing:.04em; }
   form { display:flex; gap:.5rem; }
-  input { font:inherit; font-size:1rem; padding:.6rem .8rem; border:1px solid var(--line); border-radius:0; width:100%; }
+  input { font:inherit; font-size:1rem; padding:.6rem .8rem; border:1px solid var(--line); border-radius:999px; width:100%; }
   input:focus { outline:0; border-color:var(--ink); }
-  form .btn { padding:.6rem 1rem; }
+  form .btn { padding:.6rem 1.1rem; }
 
   @media (prefers-reduced-motion:reduce) {
     html { scroll-behavior:auto; }
@@ -163,123 +182,74 @@
 </style>
 </head>
 <body>
-<a href="#work" class="skip">Skip to content</a>
+<a href="#projects" class="skip">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><defs>
+<symbol id="s-sphere" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><ellipse cx="50" cy="50" rx="44" ry="16"/><ellipse cx="50" cy="50" rx="16" ry="44"/><ellipse cx="50" cy="50" rx="30" ry="44"/></symbol>
+<symbol id="s-star" viewBox="0 0 100 100"><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z"/><path d="M50 22C52 40 60 48 78 50 60 52 52 60 50 78 48 60 40 52 22 50 40 48 48 40 50 22Z"/></symbol>
+<symbol id="s-cubes" viewBox="0 0 100 100"><rect x="10" y="10" width="46" height="46"/><rect x="22" y="22" width="46" height="46"/><rect x="34" y="34" width="46" height="46"/><rect x="46" y="46" width="44" height="44"/></symbol>
+<symbol id="s-burst1" viewBox="0 0 100 100"><line x1="56.0" y1="50.0" x2="80.0" y2="50.0"/><line x1="55.9" y1="50.8" x2="93.6" y2="55.7"/><line x1="55.8" y1="51.6" x2="79.0" y2="57.8"/><line x1="55.5" y1="52.3" x2="90.7" y2="66.8"/><line x1="55.2" y1="53.0" x2="76.0" y2="65.0"/><line x1="54.8" y1="53.7" x2="84.9" y2="76.8"/><line x1="54.2" y1="54.2" x2="71.2" y2="71.2"/><line x1="53.7" y1="54.8" x2="76.8" y2="84.9"/><line x1="53.0" y1="55.2" x2="65.0" y2="76.0"/><line x1="52.3" y1="55.5" x2="66.8" y2="90.7"/><line x1="51.6" y1="55.8" x2="57.8" y2="79.0"/><line x1="50.8" y1="55.9" x2="55.7" y2="93.6"/><line x1="50.0" y1="56.0" x2="50.0" y2="80.0"/><line x1="49.2" y1="55.9" x2="44.3" y2="93.6"/><line x1="48.4" y1="55.8" x2="42.2" y2="79.0"/><line x1="47.7" y1="55.5" x2="33.2" y2="90.7"/><line x1="47.0" y1="55.2" x2="35.0" y2="76.0"/><line x1="46.3" y1="54.8" x2="23.2" y2="84.9"/><line x1="45.8" y1="54.2" x2="28.8" y2="71.2"/><line x1="45.2" y1="53.7" x2="15.1" y2="76.8"/><line x1="44.8" y1="53.0" x2="24.0" y2="65.0"/><line x1="44.5" y1="52.3" x2="9.3" y2="66.8"/><line x1="44.2" y1="51.6" x2="21.0" y2="57.8"/><line x1="44.1" y1="50.8" x2="6.4" y2="55.7"/><line x1="44.0" y1="50.0" x2="20.0" y2="50.0"/><line x1="44.1" y1="49.2" x2="6.4" y2="44.3"/><line x1="44.2" y1="48.4" x2="21.0" y2="42.2"/><line x1="44.5" y1="47.7" x2="9.3" y2="33.2"/><line x1="44.8" y1="47.0" x2="24.0" y2="35.0"/><line x1="45.2" y1="46.3" x2="15.1" y2="23.2"/><line x1="45.8" y1="45.8" x2="28.8" y2="28.8"/><line x1="46.3" y1="45.2" x2="23.2" y2="15.1"/><line x1="47.0" y1="44.8" x2="35.0" y2="24.0"/><line x1="47.7" y1="44.5" x2="33.2" y2="9.3"/><line x1="48.4" y1="44.2" x2="42.2" y2="21.0"/><line x1="49.2" y1="44.1" x2="44.3" y2="6.4"/><line x1="50.0" y1="44.0" x2="50.0" y2="20.0"/><line x1="50.8" y1="44.1" x2="55.7" y2="6.4"/><line x1="51.6" y1="44.2" x2="57.8" y2="21.0"/><line x1="52.3" y1="44.5" x2="66.8" y2="9.3"/><line x1="53.0" y1="44.8" x2="65.0" y2="24.0"/><line x1="53.7" y1="45.2" x2="76.8" y2="15.1"/><line x1="54.2" y1="45.8" x2="71.2" y2="28.8"/><line x1="54.8" y1="46.3" x2="84.9" y2="23.2"/><line x1="55.2" y1="47.0" x2="76.0" y2="35.0"/><line x1="55.5" y1="47.7" x2="90.7" y2="33.2"/><line x1="55.8" y1="48.4" x2="79.0" y2="42.2"/><line x1="55.9" y1="49.2" x2="93.6" y2="44.3"/></symbol>
+<symbol id="s-burst2" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(0.0 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(12.9 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(25.7 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(38.6 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(51.4 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(64.3 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(77.1 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(90.0 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(102.9 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(115.7 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(128.6 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(141.4 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(154.3 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(167.1 50 50)"/></symbol>
+<symbol id="s-burst3" viewBox="0 0 100 100"><line x1="56.0" y1="50.0" x2="84.0" y2="50.0"/><line x1="56.0" y1="50.4" x2="95.9" y2="53.2"/><line x1="55.9" y1="50.8" x2="83.7" y2="54.7"/><line x1="55.9" y1="51.2" x2="95.0" y2="59.6"/><line x1="55.8" y1="51.7" x2="82.7" y2="59.4"/><line x1="55.6" y1="52.1" x2="93.2" y2="65.7"/><line x1="55.5" y1="52.4" x2="81.1" y2="63.8"/><line x1="55.3" y1="52.8" x2="90.6" y2="71.6"/><line x1="55.1" y1="53.2" x2="78.8" y2="68.0"/><line x1="54.9" y1="53.5" x2="87.2" y2="77.0"/><line x1="54.6" y1="53.9" x2="76.0" y2="71.9"/><line x1="54.3" y1="54.2" x2="83.1" y2="82.0"/><line x1="54.0" y1="54.5" x2="72.8" y2="75.3"/><line x1="53.7" y1="54.7" x2="78.3" y2="86.2"/><line x1="53.4" y1="55.0" x2="69.0" y2="78.2"/><line x1="53.0" y1="55.2" x2="73.0" y2="89.8"/><line x1="52.6" y1="55.4" x2="64.9" y2="80.6"/><line x1="52.2" y1="55.6" x2="67.2" y2="92.7"/><line x1="51.9" y1="55.7" x2="60.5" y2="82.3"/><line x1="51.5" y1="55.8" x2="61.1" y2="94.6"/><line x1="51.0" y1="55.9" x2="55.9" y2="83.5"/><line x1="50.6" y1="56.0" x2="54.8" y2="95.7"/><line x1="50.2" y1="56.0" x2="51.2" y2="84.0"/><line x1="49.8" y1="56.0" x2="48.4" y2="96.0"/><line x1="49.4" y1="56.0" x2="46.4" y2="83.8"/><line x1="49.0" y1="55.9" x2="42.0" y2="95.3"/><line x1="48.5" y1="55.8" x2="41.8" y2="83.0"/><line x1="48.1" y1="55.7" x2="35.8" y2="93.7"/><line x1="47.8" y1="55.6" x2="37.3" y2="81.5"/><line x1="47.4" y1="55.4" x2="29.8" y2="91.3"/><line x1="47.0" y1="55.2" x2="33.0" y2="79.4"/><line x1="46.6" y1="55.0" x2="24.3" y2="88.1"/><line x1="46.3" y1="54.7" x2="29.1" y2="76.8"/><line x1="46.0" y1="54.5" x2="19.2" y2="84.2"/><line x1="45.7" y1="54.2" x2="25.5" y2="73.6"/><line x1="45.4" y1="53.9" x2="14.8" y2="79.6"/><line x1="45.1" y1="53.5" x2="22.5" y2="70.0"/><line x1="44.9" y1="53.2" x2="11.0" y2="74.4"/><line x1="44.7" y1="52.8" x2="20.0" y2="66.0"/><line x1="44.5" y1="52.4" x2="8.0" y2="68.7"/><line x1="44.4" y1="52.1" x2="18.1" y2="61.6"/><line x1="44.2" y1="51.7" x2="5.8" y2="62.7"/><line x1="44.1" y1="51.2" x2="16.7" y2="57.1"/><line x1="44.1" y1="50.8" x2="4.4" y2="56.4"/><line x1="44.0" y1="50.4" x2="16.1" y2="52.4"/><line x1="44.0" y1="50.0" x2="4.0" y2="50.0"/><line x1="44.0" y1="49.6" x2="16.1" y2="47.6"/><line x1="44.1" y1="49.2" x2="4.4" y2="43.6"/><line x1="44.1" y1="48.8" x2="16.7" y2="42.9"/><line x1="44.2" y1="48.3" x2="5.8" y2="37.3"/><line x1="44.4" y1="47.9" x2="18.1" y2="38.4"/><line x1="44.5" y1="47.6" x2="8.0" y2="31.3"/><line x1="44.7" y1="47.2" x2="20.0" y2="34.0"/><line x1="44.9" y1="46.8" x2="11.0" y2="25.6"/><line x1="45.1" y1="46.5" x2="22.5" y2="30.0"/><line x1="45.4" y1="46.1" x2="14.8" y2="20.4"/><line x1="45.7" y1="45.8" x2="25.5" y2="26.4"/><line x1="46.0" y1="45.5" x2="19.2" y2="15.8"/><line x1="46.3" y1="45.3" x2="29.1" y2="23.2"/><line x1="46.6" y1="45.0" x2="24.3" y2="11.9"/><line x1="47.0" y1="44.8" x2="33.0" y2="20.6"/><line x1="47.4" y1="44.6" x2="29.8" y2="8.7"/><line x1="47.8" y1="44.4" x2="37.3" y2="18.5"/><line x1="48.1" y1="44.3" x2="35.8" y2="6.3"/><line x1="48.5" y1="44.2" x2="41.8" y2="17.0"/><line x1="49.0" y1="44.1" x2="42.0" y2="4.7"/><line x1="49.4" y1="44.0" x2="46.4" y2="16.2"/><line x1="49.8" y1="44.0" x2="48.4" y2="4.0"/><line x1="50.2" y1="44.0" x2="51.2" y2="16.0"/><line x1="50.6" y1="44.0" x2="54.8" y2="4.3"/><line x1="51.0" y1="44.1" x2="55.9" y2="16.5"/><line x1="51.5" y1="44.2" x2="61.1" y2="5.4"/><line x1="51.9" y1="44.3" x2="60.5" y2="17.7"/><line x1="52.2" y1="44.4" x2="67.2" y2="7.3"/><line x1="52.6" y1="44.6" x2="64.9" y2="19.4"/><line x1="53.0" y1="44.8" x2="73.0" y2="10.2"/><line x1="53.4" y1="45.0" x2="69.0" y2="21.8"/><line x1="53.7" y1="45.3" x2="78.3" y2="13.8"/><line x1="54.0" y1="45.5" x2="72.8" y2="24.7"/><line x1="54.3" y1="45.8" x2="83.1" y2="18.0"/><line x1="54.6" y1="46.1" x2="76.0" y2="28.1"/><line x1="54.9" y1="46.5" x2="87.2" y2="23.0"/><line x1="55.1" y1="46.8" x2="78.8" y2="32.0"/><line x1="55.3" y1="47.2" x2="90.6" y2="28.4"/><line x1="55.5" y1="47.6" x2="81.1" y2="36.2"/><line x1="55.6" y1="47.9" x2="93.2" y2="34.3"/><line x1="55.8" y1="48.3" x2="82.7" y2="40.6"/><line x1="55.9" y1="48.8" x2="95.0" y2="40.4"/><line x1="55.9" y1="49.2" x2="83.7" y2="45.3"/><line x1="56.0" y1="49.6" x2="95.9" y2="46.8"/></symbol>
+<symbol id="s-coil" viewBox="0 0 100 100"><ellipse cx="50" cy="22" rx="42" ry="9"/><ellipse cx="50" cy="28" rx="42" ry="9"/><ellipse cx="50" cy="34" rx="42" ry="9"/><ellipse cx="50" cy="40" rx="42" ry="9"/><ellipse cx="50" cy="46" rx="42" ry="9"/><ellipse cx="50" cy="52" rx="42" ry="9"/><ellipse cx="50" cy="58" rx="42" ry="9"/><ellipse cx="50" cy="64" rx="42" ry="9"/><ellipse cx="50" cy="70" rx="42" ry="9"/><ellipse cx="50" cy="76" rx="42" ry="9"/></symbol>
+</defs></svg>
 <!-- CHANGE: everything between here and the chat widget is your page. Keep the ids "ask", "launch" and "panel". -->
-<div class="bar"><div class="wrap"><b><i>A</i>Ahmed Alvee</b><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#book">Book</a><a href="#contact">Contact</a></div></div>
+<div class="bar"><div class="wrap"><a class="logo" href="#top">Ahmed<br><span>Alvee</span></a><a href="#projects">Recent work</a><a href="#writing">Writing</a><a href="#book">Book</a><a class="btn out" href="#contact">Work with me</a></div></div>
 
-<header class="hero">
-  <canvas id="ribbon" aria-hidden="true"></canvas>
+<header class="hero" id="top">
   <div class="wrap">
-    <span class="tag">MBA at Rotterdam School of Management</span>
-    <h1>Solutions Architect, AI and Automation</h1>
-    <p>Took LLM pipelines with guardrails, AI agents and AWS data pipelines from prototype to production, and went live with customers on site. Open to forward-deployed, solutions and AI consulting roles.</p>
+    <div class="shapes"><svg class="ico " aria-hidden="true"><use href="#s-sphere"/></svg><svg class="ico " aria-hidden="true"><use href="#s-star"/></svg><svg class="ico " aria-hidden="true"><use href="#s-cubes"/></svg></div>
+    <h1>Solutions Architect, AI and <em>Automation</em></h1>
     <nav>
       <a class="btn" href="#ask" id="ask">Ask my agent</a>
-      <a class="link" href="#work">Experience</a>
-      <a class="link" href="#contact">Contact</a>
-      <a class="link" href="assets/Ahmed_Alvee_resume.pdf" download>Download CV</a>
+      <a class="btn out" href="#projects">Recent work</a>
+      <a class="btn out" href="assets/Ahmed_Alvee_resume.pdf" download>Download CV</a>
     </nav>
   </div>
 </header>
 
 <main>
-<section class="stats">
-  <div class="wrap"><ul>
-    <li><b>3-5 days to under 1 day</b><span>Onboarding a new lab and clinic combination</span></li>
-    <li><b>1 hour to 6-10 min</b><span>Per submission, with an AI clean-up pipeline</span></li>
-  </ul></div>
-</section>
-
-<section id="work">
+<section class="intro">
   <div class="wrap">
-    <h2>Experience</h2>
-    <div class="job">
-      <div class="when">05/2022 - 12/2025<br>Singapore</div>
-      <div>
-        <h3>Solutions Architect</h3>
-        <div class="org">Mesh Bio</div>
-        <div class="org">Singapore health-tech company serving private healthcare providers. Its health screening workflow scored patient risk and built screening reports.</div>
-        <ul>
-          <li>Per-submission time improved from about 1 hour to 6-10 minutes, including human review, for 30+ clinics, by choosing LLMs to turn messy input into schema-aligned output and building the pipeline from scratch as agentic workflows (LangGraph, Claude on Bedrock, Pydantic, ChromaDB); a human reviewer checked every finished file.</li>
-          <li>Improved from a first version with at least one wrong attribute in 70% of individual records to 99% of the data submitted to the live database, by giving the LLMs feedback through specific Pydantic error messages, parallel LangGraph stages under a supervisor agent, and customer-specific ChromaDB search. Built the workflow from start to finish in about 2 months.</li>
-          <li>Built guardrails for the AI pipeline: system prompting, a LangGraph supervisor agent framework and a configurable Pydantic validation layer, with strict submission criteria as a responsible AI control.</li>
-          <li>Turned the first overseas customer into a lighthouse account that opened follow-on regional projects, by recommending a headless API-based workflow, cutting scope to meet the deadline, and leading 3 weeks of on-the-ground deployment.</li>
-          <li>Developed prototypes, proofs of concept and MVPs, ran pilots with teams in Indonesia before wide deployment, and extended the pipeline to run on premises as an MVP for a pilot with an Indonesian client.</li>
-          <li>Chose a vision language model (VLM) for a medical identification pilot with a major healthcare provider, and deployed, tested and evaluated frontier and open-weight models (OpenRouter, vLLM, Hugging Face, Amazon Bedrock).</li>
-          <li>Onboarding time improved from 3-5 days to under 1 day for each new lab and clinic combination, by redesigning a hardcoded Lambda per combination into a config-driven AWS pipeline (Lambda, SNS, SQS, EventBridge Pipes, Step Functions orchestration, HL7 integration) that handled about 10,000 records an hour. This AWS infrastructure is still in use across Hong Kong, the Philippines, Singapore, Malaysia and Indonesia.</li>
-          <li>Built email integrations (Microsoft Graph API, SMTP) and file transfer (SFTP, MLLP) on AWS Lambda.</li>
-          <li>Defined non-functional requirements with technical and non-technical teams, drew workflow and data-flow diagrams, and designed the API for embedding Mesh Bio's platform in a CMS used by a third of Singapore's private healthcare providers.</li>
-          <li>Owned the integration APIs, built ahead of demand with Postman documentation; mapped customer tech stacks on technical sales calls and advised customer stakeholders on integration and rollout.</li>
-          <li>Promoted to Solutions Architect; built and led a team of solutions engineers, hiring, coaching, training and supervising them as they took over and expanded the APIs and pipelines.</li>
-        </ul>
-      </div>
+    <div>
+      <svg class="ico " aria-hidden="true"><use href="#s-coil"/></svg>
+      <p>I'm a <span class="hl">solutions architect</span> who took LLM pipelines with guardrails, AI agents and AWS data pipelines from prototype to production, and went live with customers on site. MBA at Rotterdam School of Management. Open to forward-deployed, solutions and AI consulting roles.</p>
     </div>
-    <div class="job">
-      <div class="when">06/2026 - 07/2026<br>Rotterdam</div>
-      <div>
-        <h3>AI Strategy Consultant</h3>
-        <div class="org">MBA Consulting Project, RSM Living Management, client Truvalu</div>
-        <div class="org">MBA consulting project for Truvalu, a Netherlands-based impact investor supporting agri-food SMEs in emerging markets.</div>
-        <ul>
-          <li>Defined the problem with the client (AI discovery), then designed a 5-stage AI monitoring workflow with a 5-person MBA team, projected to improve monitoring time for an impact investor by about 45%.</li>
-          <li>Engineered and demoed AI tools and agents (Gemini, Claude, Tally.so) as proofs of concept and an MVP spanning all 5 workflow stages, from data clean-up to reporting, and pitched the recommendations to Truvalu leadership.</li>
-        </ul>
+    <img class="arch" src="assets/ahmed-alvee.jpg" width="600" height="800" alt="Portrait of Ahmed Alvee">
+  </div>
+</section>
+<section id="projects">
+  <div class="wrap">
+    <h2>Recent work</h2>
+    <div class="work">
+      <div class="card">
+        <a class="thumb" href="https://lazysplit.online/" rel="noopener" target="_blank" aria-label="Visit lazysplit.online"><img src="assets/lazysplit.jpg" width="1920" height="1200" loading="lazy" alt="LazySplit landing page: Split bills the lazy way, with a Start a bill button and a demo bill where friends claim items"></a>
+        <div>
+          <h3>LazySplit</h3>
+          <p>I got tired of paying for a group, then chasing everyone a few days later, especially when the total wasn't an even split, so I made a spreadsheet where we could claim items. That spreadsheet turned into LazySplit, which I built with Claude Code and Pi. You scan a receipt or type it in, share a link, and everyone claims what they had. Joining doesn't need an account or download, and I can assign items for anyone who won't open the link.</p>
+          <a class="more" href="https://lazysplit.online/" rel="noopener" target="_blank">Visit lazysplit.online</a>
+        </div>
       </div>
-    </div>
-    <div class="job">
-      <div class="when">09/2021 - 04/2022<br>Singapore</div>
-      <div>
-        <h3>Software Engineer</h3>
-        <div class="org">Creative Medtech Solutions</div>
-        <div class="org">Singapore medtech company building a robotic system that ablates cancer cells with high intensity focused ultrasound (HIFU).</div>
-        <ul><li>Owned the annotation and user-interaction layer of the imaging system for a HIFU cancer-ablation robot: marking and measuring ablation targets, and DICOM export.</li></ul>
-      </div>
-    </div>
-    <div class="job">
-      <div class="when">02/2018 - 08/2021<br>Singapore</div>
-      <div>
-        <h3>Research Assistant</h3>
-        <div class="org">Singapore University of Technology and Design</div>
-        <div class="org">University research lab building robotics and wearable systems, working with teams of research assistants and PhD students.</div>
-        <ul>
-          <li>Owned locomotion code for a 12+ robot mapping system, covering 2 floors and 5 rooms in under 6 minutes.</li>
-          <li>Built an ML pipeline (Python, ROS, StretchSense) recognizing 7 hand gestures to command unmanned vehicles.</li>
-          <li>Designed a custom Bluetooth PCB for a 3D-knitted knee-monitoring wearable (published, Advanced Healthcare Materials 2023) and engineered C++ for a legged mapping robot.</li>
-        </ul>
-        <p><a href="https://www.youtube.com/watch?v=qfH4ocXLslI" rel="noopener" target="_blank">Watch the robot navigation</a></p>
-        <p>Co-authored publications (I designed the custom circuit board that reads the knitted sensors and streams data over Bluetooth):</p>
-        <ul>
-          <li><a href="https://doi.org/10.1002/adhm.202202987" rel="noopener" target="_blank">All Knitted and Integrated Soft Wearable of High Stretchability and Sensitivity for Continuous Monitoring of Human Joint Motion</a>, Advanced Healthcare Materials, 2023. Journal frontispiece, Issue 21; covered by <a href="https://sciencedaily.com/releases/2023/05/230525141306.htm" rel="noopener" target="_blank">ScienceDaily</a> and <a href="https://www.medicaldesignbriefs.com/component/content/article/48508-stretchable-knee-wearable-offers-insight-into-improving-e-textiles-for-healthcare" rel="noopener" target="_blank">Medical Design Briefs</a>.</li>
-          <li>Soft Wearable Knee Brace with Embedded Sensors for Knee Motion Monitoring, IEEE EMBC, 2021.</li>
-        </ul>
+      <div class="card">
+        <a class="thumb" href="assets/ai-agent-case-study.pdf" rel="noopener" target="_blank" aria-label="View the case study (PDF)"><svg class="ico " aria-hidden="true"><use href="#s-burst3"/></svg></a>
+        <div>
+          <h3>AI agent for reconciliation support</h3>
+          <p>How an AI agent could take over support for a payment reconciliation service without breaking change control or losing the engineers' trust. It starts read-only. It acts alone only when an action can be undone and costs little if wrong. It earns more autonomy only after it beats a labelled test set.</p>
+          <a class="more" href="assets/ai-agent-case-study.pdf" rel="noopener" target="_blank">View the case study (PDF)</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
-
-<section id="projects" class="alt">
+<section id="services">
   <div class="wrap">
-    <h2>Projects</h2>
-    <div class="job">
-      <div class="when">02/2026 - now<br>Own product</div>
-      <div>
-        <h3>LazySplit</h3>
-        <p>I got tired of paying for a group, then chasing everyone a few days later, especially when the total wasn't an even split, so I made a spreadsheet where we could claim items. That spreadsheet turned into LazySplit, which I built with Claude Code and Pi. You scan a receipt or type it in, share a link, and everyone claims what they had. Joining doesn't need an account or download, and I can assign items for anyone who won't open the link.</p>
-        <a class="shot" href="https://lazysplit.online/" rel="noopener" target="_blank"><img src="assets/lazysplit.jpg" width="1920" height="1200" loading="lazy" alt="LazySplit landing page: Split bills the lazy way, with a Start a bill button and a demo bill where friends claim items"></a>
-        <p><a href="https://lazysplit.online/" rel="noopener" target="_blank">Visit lazysplit.online</a></p>
-      </div>
-    </div>
-    <div class="job">
-      <div class="when">Case study<br>Design exercise</div>
-      <div>
-        <h3>AI agent for reconciliation support</h3>
-        <p>How an AI agent could take over support for a payment reconciliation service without breaking change control or losing the engineers' trust. It starts read-only. It acts alone only when an action can be undone and costs little if wrong. It earns more autonomy only after it beats a labelled test set.</p>
-        <p><a href="assets/ai-agent-case-study.pdf" rel="noopener" target="_blank">View the case study (PDF)</a></p>
-      </div>
+    <h2>What I do</h2>
+    <div class="services">
+      <div><svg class="ico " aria-hidden="true"><use href="#s-burst1"/></svg><h3>AI agents and pipelines</h3><p>LLM pipelines with guardrails and evaluation, from prototype to production.</p></div>
+      <div><svg class="ico " aria-hidden="true"><use href="#s-burst2"/></svg><h3>Integration APIs</h3><p>Headless, API-first workflows with HL7, email and SFTP, documented in Postman.</p></div>
+      <div><svg class="ico " aria-hidden="true"><use href="#s-burst3"/></svg><h3>Cloud data pipelines</h3><p>Config-driven AWS pipelines on Lambda, SQS and Step Functions, deployed with Terraform.</p></div>
     </div>
   </div>
 </section>
-
 <section id="writing">
   <div class="wrap">
     <h2>Writing</h2>
@@ -309,41 +279,6 @@
     </div>
   </div>
 </section>
-
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <h3 class="sk">Cloud</h3>
-    <ul class="pills"><li>AWS (Lambda, Step Functions orchestration, SQS, SNS, EventBridge)</li><li>Terraform</li><li>Docker</li></ul>
-    <h3 class="sk">AI and LLM</h3>
-    <ul class="pills"><li>Generative AI (LLMs, VLMs)</li><li>AI agents</li><li>Agentic workflows</li><li>RAG and vector search</li><li>Model Context Protocol (MCP)</li><li>Amazon Bedrock</li><li>LangGraph</li><li>LangChain</li><li>Claude</li><li>OpenAI</li><li>Gemini</li><li>OpenRouter</li><li>vLLM</li><li>Hugging Face</li><li>Pydantic</li><li>ChromaDB</li><li>Guardrails</li><li>Model evaluation</li><li>LangSmith</li><li>n8n</li><li>Claude Code</li><li>Codex</li><li>Cursor</li></ul>
-    <h3 class="sk">Integration</h3>
-    <ul class="pills"><li>REST APIs</li><li>Webhooks</li><li>OAuth</li><li>OIDC</li><li>Postman</li><li>Swagger</li><li>HL7</li><li>MLLP</li><li>DICOM</li><li>Microsoft Graph API</li></ul>
-    <h3 class="sk">Languages and tools</h3>
-    <ul class="pills"><li>Python</li><li>SQL</li><li>C++</li><li>MongoDB</li><li>Redis</li><li>Git</li><li>Linux</li><li>Qt</li><li>ROS</li></ul>
-    <h3 class="sk">Ways of working</h3>
-    <ul class="pills"><li>AI discovery</li><li>Responsible AI</li><li>Cross-functional teams</li><li>Stakeholder management</li><li>Agile and Scrum</li></ul>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Education</h2>
-    <div class="job">
-      <div class="when">01/2026 - 03/2027</div>
-      <div><h3>MBA</h3><div class="org">Rotterdam School of Management, Erasmus University</div></div>
-    </div>
-    <div class="job">
-      <div class="when">05/2014 - 08/2017</div>
-      <div><h3>BEng (Honours), Engineering Product Development</h3><div class="org">Singapore University of Technology and Design</div></div>
-    </div>
-    <div class="job">
-      <div class="when">10/2023</div>
-      <div><h3>AWS Certified Solutions Architect, Associate</h3><div class="org">Amazon Web Services</div></div>
-    </div>
-  </div>
-</section>
-
 <section id="book">
   <div class="wrap">
     <h2>Book time with me</h2>
@@ -356,13 +291,13 @@
 
 <footer id="contact">
   <div class="wrap">
-    <h2>Contact</h2>
-    <p>
-      <a href="mailto:ahmedalv94@gmail.com">ahmedalv94@gmail.com</a><br>
-      <a href="https://linkedin.com/in/alveeahmed">linkedin.com/in/alveeahmed</a><br>
-      <a href="assets/Ahmed_Alvee_resume.pdf" download>Download CV (PDF)</a><br>
-      <a href="https://github.com/ahmed-alvee">github.com/ahmed-alvee</a>
-    </p>
+    <h2>Let's Create Together</h2>
+    <div class="side">
+      <h3>Follow me on my socials!</h3>
+      <p><a href="https://linkedin.com/in/alveeahmed">LinkedIn</a><br><a href="https://github.com/ahmed-alvee">GitHub</a><br><a href="assets/Ahmed_Alvee_resume.pdf" download>Download CV (PDF)</a></p>
+      <h3>Reach out for a collab!</h3>
+      <p><a href="mailto:ahmedalv94@gmail.com">ahmedalv94@gmail.com</a></p>
+    </div>
   </div>
 </footer>
 
@@ -379,6 +314,5 @@
 </section>
 <script src="config.js?v=8"></script>
 <script src="app.js?v=8"></script>
-<script src="ribbon.js?v=1"></script>
 </body>
 </html>
