@@ -14,7 +14,7 @@
 <meta property="og:title" content="Ahmed Alvee | Solutions Architect, AI and Automation">
 <meta property="og:description" content="Solutions architect who built AI and automation and took it live with customers on site. MBA at RSM. Ask my AI agent about my work.">
 <meta property="og:url" content="https://ahmed-alvee.github.io/portfolio/">
-<meta property="og:image" content="https://ahmed-alvee.github.io/portfolio/assets/ahmed-alvee.jpg">
+<meta property="og:image" content="https://ahmed-alvee.github.io/portfolio/assets/ahmed-alvee.jpg?v=2">
 <meta property="og:image:alt" content="Portrait of Ahmed Alvee">
 <meta property="profile:first_name" content="Ahmed">
 <meta property="profile:last_name" content="Alvee">
@@ -32,7 +32,7 @@
     "jobTitle": "Solutions Architect",
     "description": "Solutions architect with 8 years across engineering and AI. Took LLM pipelines with guardrails, AI agents and AWS data pipelines from prototype to production, and went live with customers on site. Three years and seven months at Mesh Bio in Singapore. MBA candidate at Rotterdam School of Management.",
     "url": "https://ahmed-alvee.github.io/portfolio/",
-    "image": "https://ahmed-alvee.github.io/portfolio/assets/ahmed-alvee.jpg",
+    "image": "https://ahmed-alvee.github.io/portfolio/assets/ahmed-alvee.jpg?v=2",
     "email": "mailto:ahmedalv94@gmail.com",
     "sameAs": ["https://www.linkedin.com/in/alveeahmed", "https://github.com/ahmed-alvee"],
     "homeLocation": {"@type": "Place", "name": "Rotterdam, Netherlands"},
@@ -81,6 +81,7 @@
   .hero { text-align:center; padding:clamp(3rem,7vw,5rem) 0 clamp(3rem,7vw,5rem); }
   .hero .shapes { display:flex; justify-content:center; gap:1.5rem; margin-bottom:2rem; }
   .hero .shapes .ico { width:3.25rem; height:3.25rem; }
+  .hero .sub { font:500 1.0625rem/1.4 Inter,system-ui,sans-serif; color:var(--muted); margin:1.5rem 0 0; }
   .hero nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:2.5rem; }
 
   section { padding:clamp(3.5rem,7vw,5.5rem) 0; }
@@ -98,7 +99,9 @@
   .card:nth-child(even) .thumb { order:2; }
   .thumb { position:relative; border:1px solid var(--line); aspect-ratio:1; border-radius:2rem; overflow:hidden; display:grid; place-items:center; background:linear-gradient(135deg,#f26a1b,#f7b267 60%,#fde4c8); color:#fff; }
   .thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:30% 0; }
-  .thumb .ico { width:60%; height:60%; }
+  .thumb.logo { background:none; border:0; }
+  .thumb.logo img { object-fit:contain; }
+  .thumb .ico { width:70%; height:70%; stroke-width:1.5; }
   .card p { font:.9375rem/1.6 var(--serif); color:var(--muted); margin:.5rem 0 .75rem; }
   .card a.more, .job a, .more { font:600 .875rem Inter,system-ui,sans-serif; text-decoration:underline; text-underline-offset:4px; }
   .card a.more:hover, .job a:hover { color:var(--accent-d); }
@@ -198,7 +201,8 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div class="shapes"><svg class="ico " aria-hidden="true"><use href="#s-sphere"/></svg><svg class="ico " aria-hidden="true"><use href="#s-star"/></svg><svg class="ico " aria-hidden="true"><use href="#s-cubes"/></svg></div>
-    <h1>Solutions Architect, AI and <em>Automation</em></h1>
+    <h1>Curious mind.<br><em>Useful builds.</em></h1>
+    <p class="sub">AI and automation | MBA, Rotterdam School of Management</p>
     <nav>
       <a class="btn" href="#ask" id="ask">Ask my agent</a>
       <a class="btn out" href="#projects">Recent work</a>
@@ -212,15 +216,23 @@
   <div class="wrap">
     <div>
       <svg class="ico " aria-hidden="true"><use href="#s-coil"/></svg>
-      <p>I'm a <span class="hl">solutions architect</span> who took LLM pipelines with guardrails, AI agents and AWS data pipelines from prototype to production, and went live with customers on site. MBA at Rotterdam School of Management. Open to forward-deployed, solutions and AI consulting roles.</p>
+      <p>If there is anything I enjoy more than food, it is opening Miro, Excalidraw or a notebook and mapping out workflows: user → application → database, and so on and so forth. Then I go and build it, scalable and configurable. Thank you for coming to my TED talk. Feel free to connect if you need something built.</p>
     </div>
-    <img class="arch" src="assets/ahmed-alvee.jpg" width="600" height="800" alt="Portrait of Ahmed Alvee">
+    <img class="arch" src="assets/ahmed-alvee.jpg?v=2" width="600" height="800" alt="Portrait of Ahmed Alvee">
   </div>
 </section>
 <section id="projects">
   <div class="wrap">
     <h2>Recent work</h2>
     <div class="work">
+      <div class="card">
+        <a class="thumb logo" href="https://dealindo.com/" rel="noopener" target="_blank" aria-label="Visit dealindo.com"><img src="assets/dealindo.svg" width="512" height="512" alt="Dealindo logo"></a>
+        <div>
+          <h3>Dealindo</h3>
+          <p>Group deals on products from European producers. The price drops the more of your friends join, and if a deal closes lower than you paid, the difference comes back to you.</p>
+          <a class="more" href="https://dealindo.com/" rel="noopener" target="_blank">Visit dealindo.com</a>
+        </div>
+      </div>
       <div class="card">
         <a class="thumb" href="https://lazysplit.online/" rel="noopener" target="_blank" aria-label="Visit lazysplit.online"><img src="assets/lazysplit.jpg" width="1920" height="1200" loading="lazy" alt="LazySplit landing page: Split bills the lazy way, with a Start a bill button and a demo bill where friends claim items"></a>
         <div>
