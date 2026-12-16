@@ -1,6 +1,6 @@
 # Ahmed Alvee
 
-> Solutions architect with 8 years across engineering and AI. Took LLM pipelines with guardrails, AI agents and AWS data pipelines from prototype to production, and went live with customers on site. Just finished an MBA at Rotterdam School of Management (2026 to 2027). AWS Certified Solutions Architect, Associate. Open to forward-deployed, solutions and AI consulting roles.
+> Solutions architect with 8 years across engineering and AI. Took LLM pipelines with guardrails, AI agents and AWS data pipelines from prototype to production, and went live with customers on site. Wrapped up the coursework for an MBA at Rotterdam School of Management (2026 to 2027). AWS Certified Solutions Architect, Associate. Open to forward-deployed, solutions and AI consulting roles.
 
 This page has an AI agent ("Ask my agent") that answers questions about Ahmed's work from his CV and notes.
 
